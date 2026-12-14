@@ -159,7 +159,10 @@ h1 { font-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem); font-weight: 750; line-h
 
 /* Controller */
 .pad { max-width: 20rem; overflow: visible; touch-action: pan-y; filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.4)); }
+/* The outline is for keyboard users only, not clicks and taps. */
+.pad:focus:not(:focus-visible) { outline: none; }
 .pad:focus-visible { border-radius: 24px; }
+.pad, .handle, .object, .dome { -webkit-tap-highlight-color: transparent; }
 .shell { fill: var(--shell); stroke: var(--shell-edge); stroke-width: 2.5; }
 .dpad path { fill: #0f191e; cursor: pointer; }
 .dpad path:hover { fill: #2a3a43; }
@@ -169,6 +172,7 @@ h1 { font-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem); font-weight: 750; line-h
 .stick.held { cursor: grabbing; transition: none; }
 .stick circle { fill: #3b4f59; stroke: #0f191e; stroke-width: 2; }
 .stick .grip { fill: #2a3a43; }
+.stick .reach { fill: transparent; stroke: none; } /* bigger target for thumbs */
 .face circle { fill: color-mix(in srgb, var(--c) 78%, black); cursor: pointer; }
 .face circle:hover { fill: var(--c); }
 .face circle:active, .face circle.on { fill: color-mix(in srgb, var(--c) 60%, white); filter: drop-shadow(0 0 8px var(--c)); }

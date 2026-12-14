@@ -129,6 +129,8 @@
   }
   for (const stick of sticks) {
     let from;
+    // Phones ignore touch-action on shapes inside an SVG, so stop the page scrolling here.
+    stick.addEventListener("touchstart", (event) => event.preventDefault(), { passive: false });
     stick.addEventListener("pointerdown", (event) => {
       from = { x: event.clientX, y: event.clientY };
       stick.setPointerCapture(event.pointerId);

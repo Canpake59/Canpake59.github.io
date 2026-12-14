@@ -56,7 +56,7 @@
     class: "handle", tabindex: 0, role: "slider",
     "aria-label": "Crank angle", "aria-valuemin": 0, "aria-valuemax": 359,
   });
-  add("circle", { class: "hit", r: 26 }, handle);
+  add("circle", { class: "hit", r: 32 }, handle);
   add("circle", { class: "knob", r: 13 }, handle);
 
   let angle = START;
@@ -98,6 +98,8 @@
     frame = requestAnimationFrame(step);
   }
 
+  // Phones ignore touch-action on shapes inside an SVG, so stop the page scrolling here.
+  handle.addEventListener("touchstart", (event) => event.preventDefault(), { passive: false });
   handle.addEventListener("pointerdown", (event) => {
     finishIntro();
     handle.setPointerCapture(event.pointerId);
